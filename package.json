@@ -12,10 +12,15 @@
 	"author": "Vektor, Inc.",
 	"license": "GPL-2.0-or-later",
 	"devDependencies": {
-		"@wordpress/env": "12.1.0"
+		"@wordpress/env": "12.2.0"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/vektor-inc/vk-chabudai-gaeshi.git"
+	},
+	"overrides": {
+		"rimraf": "^6.1.4",
+		"isomorphic-git": "^1.38.6",
+		"qs": "^6.17.1"
 	}
 }
