@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * WordPress 管理画面からアップロードできる配布用 zip を生成するビルドスクリプト。
+ * WordPress 管理画面からアップロード・自動更新できる配布用 zip を生成するビルドスクリプト。
  *
- * git 追跡ファイルを一時ディレクトリへ展開し、
+ * git 追跡ファイルを一時ディレクトリへ展開して composer install --no-dev を実行し、
  * .distignore で開発用ファイルを除外したうえで、次の 2 つを出力する。
  *   - dist/vk-chabudai-gaeshi/     展開済みの配布ディレクトリ（リリースワークフローで wp-env にマウントする）
  *   - dist/vk-chabudai-gaeshi.zip  配布用 zip（中身は上のディレクトリと同じ）
  * 古いファイルが残らないよう、どちらも最初に削除してから作り直す。
+ * Composer の実行は一時ディレクトリで行うため、作業ツリーの vendor（開発用依存）は変わらない。
  *
  * 使い方:
  *   npm run dist
@@ -163,6 +164,19 @@ function build() {
 	try {
 		console.log( '[dist] Copy tracked files to temporary directory' );
 		copyTrackedFiles( workDir );
+
+		console.log( '[dist] Install production Composer dependencies' );
+		runCommand(
+			'composer',
+			[
+				'install',
+				'--no-dev',
+				'--optimize-autoloader',
+				'--no-interaction',
+				'--no-scripts',
+			],
+			{ cwd: workDir }
+		);
 
 		console.log( '[dist] Apply .distignore' );
 		fs.mkdirSync( packageRoot, { recursive: true } );

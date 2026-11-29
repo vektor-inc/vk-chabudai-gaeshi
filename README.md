@@ -9,6 +9,7 @@ WordPress の管理バーに「(╯°□°)╯︵ ┻━┻ ちゃぶ台返し�
 - 「お皿を戻す」ボタン、Escape キー、または管理バーのボタンをもう一度押すと元に戻ります。
 - ボタンは管理バーを表示しているログインユーザーにだけ表示されます。
 - OS の「視差効果を減らす」設定が有効な場合は、動かさずに消すだけの演出になります。
+- 新しいバージョンを GitHub でリリースすると、管理画面に更新の通知が表示され、そのまま更新できます（[plugin-update-checker](https://github.com/YahnisElsts/plugin-update-checker) が最新の Release に添付された `vk-chabudai-gaeshi.zip` を取得します）。
 
 ## ボタンを使える権限を変える
 

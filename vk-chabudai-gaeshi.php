@@ -10,6 +10,7 @@
  * Author URI: https://www.vektor-inc.co.jp/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Update URI: https://github.com/vektor-inc/vk-chabudai-gaeshi
  * Text Domain: vk-chabudai-gaeshi
  * Domain Path: /languages
  *
@@ -23,6 +24,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'VK_CHABUDAI_GAESHI_VERSION', '0.1.0' );
 define( 'VK_CHABUDAI_GAESHI_FILE', __FILE__ );
 
+// 同梱ライブラリ（更新チェック用）を読み込む. vendor が無い環境では読み込まずに進める.
+if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
+	require_once __DIR__ . '/vendor/autoload.php';
+}
+
 require_once __DIR__ . '/inc/class-vk-chabudai-gaeshi.php';
+require_once __DIR__ . '/inc/class-vk-chabudai-gaeshi-update-checker.php';
 
 VK_Chabudai_Gaeshi::init();
+VK_Chabudai_Gaeshi_Update_Checker::init( __FILE__ );
