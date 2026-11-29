@@ -2,7 +2,6 @@
 /.github
 /.claude
 /node_modules
-/vendor
 /tests
 /dist
 /.distignore

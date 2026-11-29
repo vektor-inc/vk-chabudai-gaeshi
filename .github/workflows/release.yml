@@ -72,7 +72,7 @@ jobs:
       - name: Install NPM Scripts
         run: npm install
 
-      # テスト用の依存（phpunit など）を入れる（配布物には含めない）.
+      # テスト用の依存（phpunit など）を入れる（配布用 zip は build-zip.js が --no-dev で作り直すため含まれない）.
       - name: Install Composer Packages
         run: composer install
 
@@ -94,13 +94,13 @@ jobs:
           set -euo pipefail
           dir="dist/${plugin_name}"
           missing=0
-          for f in "${plugin_name}.php" readme.txt inc assets/js/chabudai-gaeshi.js assets/css/chabudai-gaeshi.css languages/vk-chabudai-gaeshi-ja.mo; do
+          for f in "${plugin_name}.php" readme.txt inc assets/js/chabudai-gaeshi.js assets/css/chabudai-gaeshi.css languages/vk-chabudai-gaeshi-ja.mo vendor/autoload.php vendor/yahnis-elsts/plugin-update-checker; do
             if [ ! -e "${dir}/${f}" ]; then
               echo "::error::Missing in dist: ${f}"
               missing=1
             fi
           done
-          for f in tests vendor .phpunit.xml composer.json package.json node_modules .github bin; do
+          for f in tests vendor/phpunit vendor/wp-phpunit vendor/squizlabs .phpunit.xml composer.json package.json node_modules .github bin; do
             if [ -e "${dir}/${f}" ]; then
               echo "::error::Development file found in dist: ${f}"
               missing=1
