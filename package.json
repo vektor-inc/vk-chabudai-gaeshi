@@ -1,0 +1,21 @@
+{
+	"name": "vk-chabudai-gaeshi",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Add a table flip button to the admin bar.",
+	"scripts": {
+		"wp-env": "wp-env",
+		"phpunit": "composer install && wp-env run tests-cli --env-cwd='wp-content/plugins/vk-chabudai-gaeshi' vendor/bin/phpunit -c .phpunit.xml --verbose",
+		"phpcs": "composer install && vendor/bin/phpcs --standard=phpcs.ruleset.xml .",
+		"dist": "node bin/build-zip.js"
+	},
+	"author": "Vektor, Inc.",
+	"license": "GPL-2.0-or-later",
+	"devDependencies": {
+		"@wordpress/env": "12.1.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/vektor-inc/vk-chabudai-gaeshi.git"
+	}
+}

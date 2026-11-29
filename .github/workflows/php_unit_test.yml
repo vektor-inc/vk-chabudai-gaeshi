@@ -1,0 +1,46 @@
+name: PHP Unit Test
+on:
+    pull_request:
+        branches:
+            - main
+permissions:
+    contents: read
+jobs:
+    php_unit:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                php-versions: ['7.4', '8.2', '8.4']
+                wp-versions: ['6.8', '6.9']
+        name: PHP Unit Test on PHP ${{ matrix.php-versions }} / WP ${{ matrix.wp-versions }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - name: Setup Node.js (from .node-version)
+              uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+              with:
+                  node-version-file: .node-version
+            - name: Setup PHP ${{ matrix.php-versions }}
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php-versions }}
+                  tools: composer
+            - name: Install npm packages
+              run: npm install
+            - name: Install Composer packages
+              run: composer install
+            - name: Run phpcs
+              run: vendor/bin/phpcs --standard=phpcs.ruleset.xml .
+            - name: Start wp-env
+              run: |
+                  n=0
+                  until [ $n -ge 5 ]
+                  do
+                      WP_ENV_CORE=WordPress/WordPress#${{ matrix.wp-versions }} WP_ENV_PHP_VERSION=${{ matrix.php-versions }} npx wp-env start --update && break
+                      n=$((n+1))
+                      echo "Retrying wp-env start --update ($n)..."
+                      sleep 15
+                  done
+            - name: Run PHP Unit Test
+              run: npm run phpunit

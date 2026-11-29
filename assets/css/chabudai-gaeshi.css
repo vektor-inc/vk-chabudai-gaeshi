@@ -1,0 +1,68 @@
+#wpadminbar #wp-admin-bar-vk-chabudai-gaeshi .vk-chabudai-gaeshi__icon {
+	margin-right: 6px;
+}
+
+/* 管理バーは狭い画面で多くの項目を隠すため、このボタンは顔文字だけ残して表示する */
+@media screen and (max-width: 782px) {
+	#wpadminbar li#wp-admin-bar-vk-chabudai-gaeshi {
+		display: block;
+	}
+
+	#wpadminbar #wp-admin-bar-vk-chabudai-gaeshi > .ab-item {
+		padding: 0 8px;
+		font-size: 14px;
+	}
+
+	#wpadminbar #wp-admin-bar-vk-chabudai-gaeshi .vk-chabudai-gaeshi__icon {
+		margin-right: 0;
+	}
+
+	#wpadminbar #wp-admin-bar-vk-chabudai-gaeshi .vk-chabudai-gaeshi__label {
+		display: none;
+	}
+}
+
+/* 飛ばしたお皿でスクロールバーが出たり、ページがスクロールしたりしないようにする */
+html.vk-chabudai-gaeshi-is-flipped,
+html.vk-chabudai-gaeshi-is-flipped body {
+	overflow: hidden !important;
+}
+
+.vk-chabudai-gaeshi-restore {
+	position: fixed;
+	bottom: 32px;
+	left: 50%;
+	z-index: 100000;
+	transform: translateX(-50%);
+	padding: 12px 24px;
+	border: 0;
+	border-radius: 999px;
+	background: #1d2327;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+	color: #fff;
+	font-size: 16px;
+	line-height: 1.5;
+	cursor: pointer;
+}
+
+.vk-chabudai-gaeshi-restore:hover {
+	background: #2c3338;
+}
+
+.vk-chabudai-gaeshi-restore:focus-visible {
+	outline: 2px solid #72aee6;
+	outline-offset: 2px;
+}
+
+.vk-chabudai-gaeshi-restore[hidden] {
+	display: none;
+}
+
+.vk-chabudai-gaeshi-live {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}

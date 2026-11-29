@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: VK Chabudai Gaeshi 0.1.0\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: vk-chabudai-gaeshi\n"
+
+msgid "VK Chabudai Gaeshi"
+msgstr "VK ちゃぶ台返し"
+
+msgid "Flip the Table"
+msgstr "ちゃぶ台返し"
+
+msgid "Flip everything on this screen."
+msgstr "この画面をまるごとひっくり返します。"
+
+msgid "Put the dishes back"
+msgstr "お皿を戻す"
+
+msgid "The table has been flipped. Press Escape or the button to put everything back."
+msgstr "ちゃぶ台を返しました。Escape キーかボタンで元に戻せます。"
+
+msgid "Everything is back in place."
+msgstr "元に戻しました。"
